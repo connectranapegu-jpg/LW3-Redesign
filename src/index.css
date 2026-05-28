@@ -1,0 +1,348 @@
+/* ============================================================
+   D-DIN Font Family
+   ============================================================ */
+@font-face {
+  font-family: 'D-DIN';
+  src: url('./assets/fonts/D-DIN.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DIN-Bold';
+  src: url('./assets/fonts/D-DIN-Bold.otf') format('opentype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DIN-Italic';
+  src: url('./assets/fonts/D-DIN-Italic.otf') format('opentype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DINCondensed';
+  src: url('./assets/fonts/D-DINCondensed.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DINCondensed-Bold';
+  src: url('./assets/fonts/D-DINCondensed-Bold.otf') format('opentype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DINExp';
+  src: url('./assets/fonts/D-DINExp.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DINExp-Bold';
+  src: url('./assets/fonts/D-DINExp-Bold.otf') format('opentype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'D-DINExp-Italic';
+  src: url('./assets/fonts/D-DINExp-Italic.otf') format('opentype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-Regular.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-Italic.otf') format('opentype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-ExtraLight.otf') format('opentype');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-ExtraLightItalic.otf') format('opentype');
+  font-weight: 200; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-ExtraBold.otf') format('opentype');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Winter Sans Trial';
+  src: url('./assets/fonts/WinterSansTrial-ExtraBoldItalic.otf') format('opentype');
+  font-weight: 800; font-style: italic; font-display: swap;
+}
+
+/* ============================================================
+   Tailwind
+   ============================================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 80%;
+    --radius: 0.5rem;
+
+    /* Responsive font-size helpers — use clamp() everywhere */
+    --fs-hero-h1:   clamp(28px, 3.67vw, 70px);
+    --fs-subhead:   clamp(18px, 2.10vw, 40px);
+    --fs-body-lg:   clamp(16px, 1.26vw, 24px);
+    --fs-body:      clamp(13px, 0.84vw, 16px);
+    --fs-sm:        clamp(12px, 0.68vw, 13px);
+    --fs-xs:        clamp(11px, 0.63vw, 12px);
+    --fs-nav:       clamp(12px, 1.26vw, 24px);
+    --fs-nav-sub:   clamp(10px, 0.735vw, 14px);
+  }
+}
+
+/* ============================================================
+   Global reset
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    height: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'D-DIN', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Focus styles — WCAG 2.4.7 ── */
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 3px;
+  }
+
+  /* Suppress focus ring for mouse users, keep for keyboard */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+}
+
+/* ============================================================
+   CTA Button — CSS hover, avoids React re-renders
+   ============================================================ */
+.lw3-cta-btn {
+  border: 1px solid #ffffff !important;
+  background: transparent;
+  color: #ffffff;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.lw3-cta-btn:hover,
+.lw3-cta-btn:focus-visible {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.lw3-cta-btn.filled {
+  background: #ffffff;
+  color: #000000;
+}
+.lw3-cta-btn.filled:hover,
+.lw3-cta-btn.filled:focus-visible {
+  background: transparent !important;
+  color: #ffffff !important;
+  border-color: #ffffff;
+}
+
+/* Nav sub-link glow on hover */
+.nav-sub:hover,
+.nav-sub:focus-visible {
+  text-shadow: 0 0 8px rgba(255,255,255,0.9), 0 0 2px #ffffff;
+}
+
+/* ============================================================
+   Animations — keyframes
+   ============================================================ */
+@keyframes wheelIn {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes wheelOut {
+  from { transform: translateY(0);     opacity: 1; }
+  to   { transform: translateY(-110%); opacity: 0; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes partnersScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / 3)); }
+}
+@keyframes madppWheelIn {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes cssShimmer {
+  0%   { transform: translateX(-200px); }
+  100% { transform: translateX(calc(100% + 200px)); }
+}
+
+/* ============================================================
+   Partners carousel — pause on hover
+   ============================================================ */
+.partners-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 56px;
+  animation: partnersScroll 28s linear infinite;
+  will-change: transform;
+}
+.partners-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   prefers-reduced-motion — disable all animations globally
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .partners-track {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   Mobile — sections become horizontally scrollable
+   Sections below 768px get a min-width of 900px (readable)
+   and horizontal scroll on the section wrapper.
+   ============================================================ */
+.lw3-section-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* On desktop, no wrapper overflow */
+@media (min-width: 769px) {
+  .lw3-section-wrapper {
+    overflow-x: visible;
+  }
+}
+
+/* Mobile scroll hint badge */
+.mobile-scroll-hint {
+  display: none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
+  font-family: 'D-DINCondensed', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+@media (max-width: 768px) {
+  .mobile-scroll-hint { display: block; }
+}
+
+/* ============================================================
+   Footer — responsive override
+   ============================================================ */
+@media (max-width: 768px) {
+  .footer-mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 2rem 1.5rem !important;
+    gap: 2rem !important;
+    aspect-ratio: unset !important;
+    min-height: unset !important;
+  }
+  .footer-mobile .footer-logo { width: 140px !important; }
+  .footer-mobile .footer-desc { font-size: 13px !important; }
+  .footer-mobile .footer-cols { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1.5rem !important; }
+  .footer-mobile .footer-copy { font-size: 11px !important; opacity: 0.5; }
+}
+
+/* ============================================================
+   AltNavbar — responsive
+   ============================================================ */
+@media (max-width: 768px) {
+  .altnav-desktop-links { display: none !important; }
+  .altnav-mobile-menu   { display: flex !important; }
+}
+@media (min-width: 769px) {
+  .altnav-mobile-menu { display: none !important; }
+}
+
+/* ============================================================
+   Skip-to-content link (accessibility)
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #ffffff;
+  color: #000000;
+  padding: 8px 16px;
+  font-family: 'D-DIN', sans-serif;
+  font-size: 14px;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================================================
+   Mobile-first: disable scroll snap on narrow screens
+   ============================================================ */
+@media (max-width: 768px) {
+  html {
+    scroll-snap-type: none !important;
+  }
+  .snap-container, [class*="snap-"] {
+    scroll-snap-align: none !important;
+  }
+  /* Ensure sections don't use aspect-ratio on mobile — override via inline styles in components */
+}
